@@ -171,8 +171,29 @@ function drawHudOverlayOnExportCanvas(
   const avatarBg = containerEl.dataset.hudAvatarBg ?? "#ffffff";
   const avatarText = containerEl.dataset.hudAvatarText ?? "#09090b";
   const tapeColor = containerEl.dataset.hudTape ?? "rgba(244,114,182,0.55)";
+  const cardBorder = containerEl.dataset.hudCardBorder ?? "rgba(255,255,255,0.2)";
+  const totalKm = containerEl.dataset.hudTotalKm ?? "0";
+  const travelDays = containerEl.dataset.hudDays ?? "0";
+  const citiesCount = containerEl.dataset.hudCitiesCount ?? "0";
+  const farthestKm = containerEl.dataset.hudFarthestKm ?? "0";
 
+  const bgFallback = containerEl.dataset.hudBgFallback ?? "#09090b";
   const scale = width / 720;
+
+  // Soft top & bottom gradient scrims so map labels never clash with HUD text
+  const topGrad = ctx.createLinearGradient(0, 0, 0, 220 * scale);
+  topGrad.addColorStop(0, bgFallback);
+  topGrad.addColorStop(0.55, `${bgFallback}cc`);
+  topGrad.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = topGrad;
+  ctx.fillRect(0, 0, width, 220 * scale);
+
+  const botGrad = ctx.createLinearGradient(0, height - 180 * scale, 0, height);
+  botGrad.addColorStop(0, "rgba(0,0,0,0)");
+  botGrad.addColorStop(0.45, `${bgFallback}cc`);
+  botGrad.addColorStop(1, bgFallback);
+  ctx.fillStyle = botGrad;
+  ctx.fillRect(0, height - 180 * scale, width, 180 * scale);
 
   // Center moving avatar marker (0% - 88%)
   if (progress < 0.88) {
@@ -280,6 +301,56 @@ function drawHudOverlayOnExportCanvas(
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText(cityLabel, 0, 0);
+    ctx.restore();
+  }
+
+  // Outro Final Summary Card (88% - 100%)
+  if (progress >= 0.88) {
+    const cardX = 36 * scale;
+    const cardY = 196 * scale;
+    const cardW = width - 72 * scale;
+    const cardH = 230 * scale;
+
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,0.18)";
+    ctx.shadowBlur = 24 * scale;
+    ctx.fillStyle = cardBg;
+    ctx.strokeStyle = cardBorder;
+    ctx.lineWidth = 1.5 * scale;
+    ctx.beginPath();
+    ctx.roundRect(cardX, cardY, cardW, cardH, 24 * scale);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.stroke();
+
+    ctx.fillStyle = textColor;
+    ctx.globalAlpha = 0.75;
+    ctx.font = `500 ${Math.round(14 * scale)}px monospace`;
+    ctx.textAlign = "left";
+    ctx.fillText("RINGKASAN PERJALANAN", cardX + 28 * scale, cardY + 38 * scale);
+
+    const col1X = cardX + 28 * scale;
+    const col2X = cardX + cardW / 2 + 12 * scale;
+    const row1Y = cardY + 96 * scale;
+    const row2Y = cardY + 174 * scale;
+
+    const stats: Array<{ val: string; label: string; x: number; y: number }> = [
+      { val: `${totalKm} km`, label: "Total Jarak", x: col1X, y: row1Y },
+      { val: `${travelDays} hari`, label: "Hari Aktif", x: col2X, y: row1Y },
+      { val: `${citiesCount} kota`, label: "Kota Terdeteksi", x: col1X, y: row2Y },
+      { val: `${farthestKm} km`, label: "Titik Terjauh", x: col2X, y: row2Y },
+    ];
+
+    for (const s of stats) {
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = textColor;
+      ctx.font = `700 ${Math.round(28 * scale)}px monospace`;
+      ctx.fillText(s.val, s.x, s.y);
+
+      ctx.globalAlpha = 0.7;
+      ctx.font = `400 ${Math.round(15 * scale)}px sans-serif`;
+      ctx.fillText(s.label, s.x, s.y + 24 * scale);
+    }
     ctx.restore();
   }
 

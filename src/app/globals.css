@@ -42,7 +42,7 @@ body {
   backdrop-filter: blur(4px);
 }
 
-.maplibregl-ctrl-attrib:not(.maplibregl-compact-show) .maplibregl-ctrl-attrib-inner {
+.maplibregl-ctrl-attrib:not(:hover) .maplibregl-ctrl-attrib-inner {
   display: none !important;
 }
 

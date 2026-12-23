@@ -483,6 +483,13 @@ export const StoryCanvas = forwardRef<StoryCanvasHandle, StoryCanvasProps>(
         data-hud-avatar-bg={theme.avatarBgColor}
         data-hud-avatar-text={theme.avatarTextColor}
         data-hud-tape={theme.stickerTape}
+        data-hud-card-border={theme.cardBorder}
+        data-hud-total-km={totalKm}
+        data-hud-days={String(timeline.stats.travelDays)}
+        data-hud-cities-count={String(timeline.stats.citiesVisited.length)}
+        data-hud-farthest-km={String(
+          Math.round(timeline.stats.farthestFromStartMeters / 1000)
+        )}
         className="relative w-full max-w-[390px] aspect-[9/16] rounded-[28px] overflow-hidden border border-zinc-800 shadow-2xl select-none"
         style={{ backgroundColor: theme.mapBgFallback }}
       >
@@ -503,6 +510,20 @@ export const StoryCanvas = forwardRef<StoryCanvasHandle, StoryCanvasProps>(
         <canvas
           ref={particleCanvasRef}
           className="absolute inset-0 h-full w-full pointer-events-none"
+        />
+
+        {/* 3b. Soft Top & Bottom Gradient Scrims so map labels never clash with HUD text */}
+        <div
+          className="absolute inset-x-0 top-0 h-44 pointer-events-none"
+          style={{
+            background: `linear-gradient(to bottom, ${theme.mapBgFallback}eb 0%, ${theme.mapBgFallback}b8 55%, transparent 100%)`,
+          }}
+        />
+        <div
+          className="absolute inset-x-0 bottom-0 h-32 pointer-events-none"
+          style={{
+            background: `linear-gradient(to top, ${theme.mapBgFallback}eb 0%, ${theme.mapBgFallback}b8 55%, transparent 100%)`,
+          }}
         />
 
         {/* 4. Center Moving Avatar / Vehicle Marker (visible during route tracking) */}
