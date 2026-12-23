@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
   ArrowRight,
+  Code2,
   Cpu,
   FileJson,
   Lock,
@@ -93,7 +94,16 @@ export default function LandingPage() {
             </div>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2.5">
+            <a
+              href="https://github.com/bangaping27/visual"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-950 px-3 py-1.5 text-xs font-medium text-zinc-300 hover:border-zinc-700 hover:text-zinc-100 transition-colors"
+            >
+              <Code2 className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Source Code</span>
+            </a>
             <Link
               href="/studio"
               className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:bg-zinc-800 transition-colors"
@@ -336,7 +346,17 @@ export default function LandingPage() {
       <footer className="border-t border-zinc-900 px-6 py-4">
         <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] text-zinc-500">
           <span>Timeline Visualizer · Privacy-First Client Engine</span>
-          <span>MapLibre GL JS · OpenFreeMap Vector Tiles</span>
+          <div className="flex items-center gap-4">
+            <a
+              href="https://github.com/bangaping27/visual"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-zinc-400 hover:text-zinc-100 underline underline-offset-4 transition-colors"
+            >
+              github.com/bangaping27/visual
+            </a>
+            <span>MapLibre GL JS · OpenFreeMap Vector Tiles</span>
+          </div>
         </div>
       </footer>
     </div>
